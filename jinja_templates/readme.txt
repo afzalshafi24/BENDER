@@ -1,0 +1,1 @@
+Folder to store JINJA Templates for Quicklook Automation Script Results

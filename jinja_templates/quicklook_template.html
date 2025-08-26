@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>{{test_name}}</title>
+    </head>
+    <body>
+        <!--ANYTHING HERE IS A COMMENT-->
+        <h1> Test Name : {{test_name}}</h1>
+        <hr width="100%" size="2">
+        <h1> Quicklook Summary: </h1>
+        <h2> Test Env : {{env_name}}</h2>
+        <h2> Run# : {{run_num}}</h2>
+        <h2> Start Time : {{start_time}}</h2>
+        <h2> End Time : {{end_time}}</h2>
+        {% if "PASS" in test_result %}
+        <h2 style="color:green;"> Test Results : {{test_result}}</h2>
+        {% elif "FAIL" in test_result %}
+        <h2 style="color:red;"> Test Results : {{test_result}}</h2>
+        {% else %}
+        <h2 style="color:gray;"> Test Results : {{test_result}}</h2>
+        {% endif %}
+        <h2> <a href="{{curr_run_dir}}">Run Directory Path</a></h2>
+        <h2><a href="{{main_page_link}}">Main Page</a></h2>
+        <hr width="100%" size="2">
+        <h1> Datatype Check: </h1>
+        <table border="5">
+        {% for hdr_col in data_check_metadata %}
+        <tr>
+        <td> {{hdr_col}} </td>
+        <td> {{data_check_metadata[hdr_col]}} </td>
+        </tr>
+        {% endfor %}
+        </table>
+        <hr width="100%" size="2">
+        <h1> Quicklook Detailed Results: </h1>
+        <table border="5">
+            <thead>
+            {% for hdr_col in hdr_data %}
+               <th>{{hdr_col}}</th> 
+            {% endfor %}
+            </thead>
+            {% for item in my_list %}    
+                <tr> 
+                    {% for col_data in item %}              
+                    <td>{{ col_data }}</td> 
+                    {% endfor %}                           
+                </tr>
+            {% endfor %}
+        </table>
+        {% for img_link in img_list %}
+        <img src="{{img_link}}">
+        {% endfor %}
+    </body>
+</html>
